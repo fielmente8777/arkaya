@@ -10,8 +10,9 @@ creatives and shoot images.
 
 | File | Use |
 | --- | --- |
-| `emailer.html` | Send-ready HTML. Images load from `https://www.arkayamukteshwar.com/emailer/christmas-new-year-2026/` |
-| `emailer-relative-images.html` | Same email with `images/…` paths, for ESPs that take a zip with an images folder |
+| `emailer.html` | Send-ready, minified HTML. Images load from `https://www.arkayamukteshwar.com/emailer/christmas-new-year-2026/` |
+| `emailer-source.html` | Readable source with `images/…` paths. Edit this one, then re-minify |
+| `plain-text.txt` | Plain-text part to paste into the ESP's text version |
 | `../../../public/emailer/christmas-new-year-2026/` | The 9 email images (served by the website once this branch is deployed) |
 
 **Images only load after this branch is merged into the branch that deploys
@@ -37,10 +38,17 @@ Code your own → Import zip) or upload the images to your ESP and swap the URLs
 - Website links carry `utm_source=email&utm_medium=emailer&utm_campaign=christmas_newyear_2026`.
 - CTAs open an email to reservations@ with the subject "Christmas & New Year stay enquiry".
 
-## Build notes
+## Build notes (optimised 17 Dec 2026)
 
-- 600px table layout, inline styles, Outlook VML buttons, columns stack on mobile
-  without media queries (hybrid layout).
+- Fluid layout: 100% wide up to 600px, so it fits phones even in clients that strip
+  `<style>` (Gmail app with non-Gmail accounts, some Outlook/Yahoo apps). Outlook desktop
+  gets a fixed 600px ghost table and VML buttons.
+- Mobile-first inline spacing and type; photo pairs stay side by side on phones, the two
+  event cards stack. Phone height ~3,750px (was ~4,950px).
+- Images ~410 KB total (was ~625 KB), each under 115 KB, sized at 2x for retina.
+  Logo is an 8-bit PNG (7 KB, was 54 KB).
+- HTML ~21 KB minified (Gmail clips at 102 KB). Plain-text part included.
+- Coral darkened slightly (#D63A20 buttons, #CF361D small labels) so text passes WCAG AA
+  contrast; brand coral #EA4228 failed for white button text and small labels.
 - Headings use Cormorant Garamond (Apple Mail, iOS); Gmail and Outlook fall back to Georgia.
-- Colour scheme is locked to light so Apple Mail doesn't auto-invert the brand colours.
-- HTML is ~27 KB (well under Gmail's 102 KB clipping limit); images total ~630 KB.
+- Colour scheme locked to light so Apple Mail doesn't auto-invert the brand colours.
